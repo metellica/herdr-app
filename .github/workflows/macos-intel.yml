@@ -41,6 +41,8 @@ jobs:
       - name: Verify Intel build
         run: |
           tar -xzf dist/herdr-app-macos-x86_64.tar.gz -C dist
+          # Remove the tarball so the artifact zip has Herdr.app at its root.
+          rm dist/herdr-app-macos-x86_64.tar.gz
           arch=$(lipo -info dist/Herdr.app/Contents/MacOS/Herdr | awk '{print $NF}')
           echo "binary arch: $arch"
           [ "$arch" = "x86_64" ] || { echo "expected x86_64, got $arch" >&2; exit 1; }
@@ -50,5 +52,5 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Herdr-Intel-macOS14
-          path: dist/Herdr.app
+          path: dist
           retention-days: 30
